@@ -1,0 +1,143 @@
+
+/* Services Page Styles */
+.services-header {
+  background: linear-gradient(rgba(10, 25, 47, 0.9), rgba(10, 25, 47, 0.8)), url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=1200');
+  background-size: cover;
+  background-position: center;
+  color: white;
+}
+
+.services-header h1 {
+  font-size: 3.5rem;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.services-header p {
+  color: #a8b2d1;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.services-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 3rem;
+}
+
+.service-detail-card {
+  background: white;
+  padding: 3rem;
+  border-radius: 4px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-top: 3px solid var(--color-secondary);
+  transition: transform 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.service-detail-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-secondary); /* Gold color */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.service-detail-card:hover {
+  transform: translateY(-5px);
+}
+
+.service-detail-card:hover::before {
+  opacity: 1; /* More visible overlay */
+}
+
+.service-icon-wrapper,
+.service-content {
+  position: relative;
+  z-index: 1;
+}
+
+.service-icon-wrapper {
+  color: var(--color-primary);
+  margin-bottom: 2rem;
+  background-color: var(--color-bg-light);
+  padding: 1rem;
+  border-radius: 50%;
+  display: inline-flex;
+}
+
+.service-content h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.service-content p {
+  color: var(--color-text-gray);
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+.service-features {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1.5rem; /* Increased horizontal gap */
+  width: 100%;
+  border-top: 1px solid var(--color-secondary); /* The Gold Line */
+  padding-top: 1.5rem; /* Space above points */
+  margin-top: auto; /* Push to bottom if flex container allows */
+}
+
+.service-features li {
+  font-size: 0.95rem; /* Slightly larger for readability */
+  color: var(--color-text-dark); /* Darker text for professionalism */
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.service-features li::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-secondary);
+  border-radius: 50%;
+  margin-right: 10px;
+  flex-shrink: 0;
+  transition: background-color 0.3s ease;
+}
+
+/* Hover Effects: Switch to Navy Blue when Gold Overlay is active */
+.service-detail-card:hover .service-features {
+  border-top-color: var(--color-primary);
+}
+
+.service-detail-card:hover .service-features li::before {
+  background-color: var(--color-primary);
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    padding: 10rem 0 3rem;
+  }
+
+  .page-header h1 {
+     font-size: 2.5rem;
+  }
+
+  .services-list {
+    grid-template-columns: 1fr;
+  }
+}

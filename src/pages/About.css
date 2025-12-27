@@ -1,0 +1,131 @@
+
+/* About Page Styles */
+.page-header {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 8rem 0 4rem;
+  margin-top: -80px;
+  text-align: center;
+}
+
+.about-header {
+  background: linear-gradient(rgba(10, 25, 47, 0.9), rgba(10, 25, 47, 0.8)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1200');
+  background-size: cover;
+  background-position: center;
+}
+
+.page-header h1 {
+  font-size: 3rem;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.page-header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-content p {
+  color: var(--color-text-gray);
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+}
+
+.about-stats-image img {
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.value-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 4px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.value-card:hover {
+  background-color: var(--color-primary);
+  color: white;
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.value-card:hover .value-icon {
+  color: var(--color-secondary);
+}
+
+.value-card:hover h3 {
+  color: var(--color-secondary);
+}
+
+.value-card:hover p,
+.value-card:hover .values-list {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.value-icon {
+  color: var(--color-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.value-card h3 {
+  margin-bottom: 1rem;
+}
+
+.values-list {
+  text-align: left;
+  display: inline-block;
+  color: var(--color-text-gray);
+}
+
+.values-list li {
+  margin-bottom: 0.5rem;
+  list-style-type: disc;
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    padding: 8rem 0 3rem; 
+    margin-top: -80px; /* Keep the negative margin */
+  }
+
+  .page-header h1 {
+    font-size: 2.2rem;
+  }
+  
+  .page-header p {
+    font-size: 1rem;
+    padding: 0 1rem; /* Ensure text doesn't touch edges */
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  
+  .about-content h2 {
+    font-size: 2rem;
+  }
+  
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+}
